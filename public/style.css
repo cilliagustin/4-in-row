@@ -1,0 +1,76 @@
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: column;
+  justify-content: start;
+  align-items: center;
+  background-color: rgba(109, 55, 137, 0.8); 
+  background-image:  linear-gradient(135deg, #F77608 25%, transparent 25%), linear-gradient(225deg, #F77608 25%, transparent 25%), linear-gradient(45deg, #F77608 25%, transparent 25%), linear-gradient(315deg, #F77608 25%, #6D3789 25%);
+  background-position:  10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
+  background-repeat: repeat;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+#infoBoard{
+  width: 80%;
+  max-width: 500px;
+  display: flex;
+  flex-flow: column;
+  background: white; 
+  margin-bottom: 2rem;
+}
+
+#infoBoard p{
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 24px;
+}
+
+#gameBoard{
+  background: white;
+  display: flex;
+  flex-direction: row;
+  width: 80vmin;
+  aspect-ratio: 7/6;
+  max-width: 80%;
+  max-height: 80%;
+}
+
+.col{
+  width: 100%;
+  height: 100%;
+  background: rgb(207, 204, 204);
+  display: flex;
+  flex-flow: column-reverse;
+  border: none;
+}
+
+.row{
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  border: 1px solid black;
+}
+
+.row.filled::before {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  margin: auto;
+  margin-top: 10%;
+}
+
+/* Red disc for Player 0 */
+.row.filled[data-player-index="0"]::before {
+  background-color: red;
+}
+
+/* Blue disc for Player 1 */
+.row.filled[data-player-index="1"]::before {
+  background-color: blue;
+}
